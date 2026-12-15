@@ -38,7 +38,7 @@ Observações:
 
 ## Erro com a lista de prazos
 
-Quando há mais de um prazo e a solicitação não disse qual baixar (ou a referência não existe), **nada é protocolado** e o retorno enviado à `urlWebhook` traz a lista:
+Quando há mais de um prazo e a solicitação não disse qual baixar (ou a referência não existe), **nada é protocolado** e o retorno enviado à `urlRetorno` da solicitação traz a lista:
 
 ```json
 {
@@ -59,6 +59,8 @@ Quando há mais de um prazo e a solicitação não disse qual baixar (ou a refer
 `CodigoErro` e `Expedientes` só existem nesses erros; os demais retornos não mudam. O campo que o sistema do tribunal não mostra vai vazio (no eproc, `prazoFinal`).
 
 Para continuar, **envie uma nova solicitação** com o `identificador` escolhido em `expediente.referencia`. Editar e reprocessar a solicitação com erro não é suportado.
+
+Também é possível consultar a lista depois, sem esperar o webhook: `GET /{orgSlug}/solicitacoes/{solicitationId}/expedientes` (filtro opcional `origem=erro`) devolve os expedientes registrados para a solicitação, com `identificador`, `tipo`, `data`, `prazoFinal`, `origem`, `codigoErro` e `criadoEm`.
 
 ## Avisos
 
